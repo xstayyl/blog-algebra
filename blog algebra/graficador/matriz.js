@@ -44,6 +44,16 @@ function copiar(A) {
   return A.map(renglon => renglon.slice());
 }
 
+/** Considera cero el pequeño error que puede aparecer al operar decimales. */
+function esCero(v) {
+  return Math.abs(v) < 1e-10;
+}
+
+/** Redondea los errores decimales diminutos que deja la computadora. */
+function limpiar(v) {
+  return Math.round(v * 1e10) / 1e10;
+}
+
 /** Marca una función como pendiente. Bórrala de tu función cuando la programes. */
 function pendiente(nombre, workshop) {
   throw new Error(`${nombre}() todavía no está programada — ${workshop}.`);
@@ -193,8 +203,13 @@ function determinante(A) {
  * Regresa [x', y'] = [T00·x + T01·y,  T10·x + T11·y]
  */
 function transformar(x, y, T) {
-  // TODO Workshop 2
-  pendiente('transformar', 'Workshop 2');
+  if (!Array.isArray(T) || T.length !== 2 || T.some(fila => !Array.isArray(fila) || fila.length !== 2)) {
+    throw new Error('La transformación necesita una matriz de 2 × 2.');
+  }
+  return [
+    limpiar(T[0][0] * x + T[0][1] * y),
+    limpiar(T[1][0] * x + T[1][1] * y)
+  ];
 }
 
 
@@ -209,8 +224,29 @@ function transformar(x, y, T) {
  * Si un pivote es 0, intercambia renglones.
  */
 function gaussJordan(aumentada) {
-  // TODO Workshop 3
-  pendiente('gaussJordan', 'Workshop 3');
+  if (!Array.isArray(aumentada) || aumentada.length === 0 ||
+      !aumentada.every(fila => Array.isArray(fila) && fila.length === aumentada.length + 1)) {
+    throw new Error('Usa una matriz aumentada cuadrada con una columna adicional para los resultados.');
+  }
+  const M = copiar(aumentada);
+  const n = M.length;
+
+  for (let p = 0; p < n; p++) {
+    if (esCero(M[p][p])) {
+      let r = p + 1;
+      while (r < n && esCero(M[r][p])) r++;
+      if (r === n) throw new Error('El sistema no tiene solución única: falta un pivote.');
+      [M[p], M[r]] = [M[r], M[p]];
+    }
+    const pivote = M[p][p];
+    for (let c = 0; c <= n; c++) M[p][c] /= pivote;
+    for (let f = 0; f < n; f++) {
+      if (f === p) continue;
+      const factor = M[f][p];
+      for (let c = 0; c <= n; c++) M[f][c] -= factor * M[p][c];
+    }
+  }
+  return M.map(fila => limpiar(fila[n]));
 }
 
 
@@ -223,6 +259,44 @@ function gaussJordan(aumentada) {
  * Si det = 0, regresa null: la transformación no se puede deshacer.
  */
 function inversa2x2(T) {
-  // TODO Workshop 4
-  pendiente('inversa2x2', 'Workshop 4');
+  if (!Array.isArray(T) || T.length !== 2 || T.some(fila => !Array.isArray(fila) || fila.length !== 2)) {
+    throw new Error('La inversa 2 × 2 necesita una matriz de 2 × 2.');
+  }
+  const a = T[0][0], b = T[0][1], c = T[1][0], d = T[1][1];
+  const determinante = det2(T);
+  if (esCero(determinante)) return null;
+  return [
+    [limpiar(d / determinante), limpiar(-b / determinante)],
+    [limpiar(-c / determinante), limpiar(a / determinante)]
+  ];
+}
+
+/** Inversa de una matriz cuadrada usando Gauss-Jordan sobre [A | I]. */
+function inversa(A) {
+  if (!Array.isArray(A) || A.length === 0 ||
+      !A.every(fila => Array.isArray(fila) && fila.length === A.length)) {
+    throw new Error('La inversa solo existe para matrices cuadradas.');
+  }
+  const n = A.length;
+  const M = crearMatriz(n, 2 * n);
+  for (let f = 0; f < n; f++) {
+    for (let c = 0; c < n; c++) M[f][c] = A[f][c];
+    M[f][n + f] = 1;
+  }
+  for (let p = 0; p < n; p++) {
+    if (esCero(M[p][p])) {
+      let r = p + 1;
+      while (r < n && esCero(M[r][p])) r++;
+      if (r === n) return null;
+      [M[p], M[r]] = [M[r], M[p]];
+    }
+    const pivote = M[p][p];
+    for (let c = 0; c < 2 * n; c++) M[p][c] /= pivote;
+    for (let f = 0; f < n; f++) {
+      if (f === p) continue;
+      const factor = M[f][p];
+      for (let c = 0; c < 2 * n; c++) M[f][c] -= factor * M[p][c];
+    }
+  }
+  return M.map(fila => fila.slice(n).map(limpiar));
 }

@@ -367,6 +367,13 @@
                 <li><a href="#" data-op="negativo" data-matriz="A">Negativo</a> <span class="formula">255 − A</span></li>
                 <li><a href="#" data-op="determinante" data-matriz="A">Determinante</a> <span class="formula">|A|</span> <span class="det-valor" id="det-A"></span> <span class="ws">W2</span></li>
                 <li><a href="#" data-op="inversa" data-matriz="A">Inversa</a> <span class="formula">A<sup>−1</sup></span> <span class="ws">W4</span></li>
+                <li>
+                    <a href="#" data-op="transformar" data-matriz="A">Transformar punto</a>
+                    <label>x = <input type="number" id="x-A" value="1" step="any"></label>
+                    <label>y = <input type="number" id="y-A" value="1" step="any"></label>
+                    <span class="ws">W2 · 2 × 2</span>
+                </li>
+                <li><a href="#" data-op="gaussJordan" data-matriz="A">Resolver sistema</a> <span class="formula">[A | b]</span> <span class="ws">W3</span></li>
             </ul>
         </div>
 
@@ -383,6 +390,13 @@
                 <li><a href="#" data-op="negativo" data-matriz="B">Negativo</a> <span class="formula">255 − B</span></li>
                 <li><a href="#" data-op="determinante" data-matriz="B">Determinante</a> <span class="formula">|B|</span> <span class="det-valor" id="det-B"></span> <span class="ws">W2</span></li>
                 <li><a href="#" data-op="inversa" data-matriz="B">Inversa</a> <span class="formula">B<sup>−1</sup></span> <span class="ws">W4</span></li>
+                <li>
+                    <a href="#" data-op="transformar" data-matriz="B">Transformar punto</a>
+                    <label>x = <input type="number" id="x-B" value="1" step="any"></label>
+                    <label>y = <input type="number" id="y-B" value="1" step="any"></label>
+                    <span class="ws">W2 · 2 × 2</span>
+                </li>
+                <li><a href="#" data-op="gaussJordan" data-matriz="B">Resolver sistema</a> <span class="formula">[A | b]</span> <span class="ws">W3</span></li>
             </ul>
         </div>
 
@@ -401,8 +415,7 @@
         </ul>
     </div>
 
-    <p class="nota">Cada operación muestra su resultado en la pestaña Resultado; el determinante es un número
-       y aparece junto a su enlace. A y B nunca cambian. W2 y W4: se programan en esos workshops.</p>
+    <p class="nota">Las operaciones de matrices muestran su resultado en la pestaña Resultado. Para resolver un sistema carga una matriz aumentada n × (n + 1); para transformar un punto usa una matriz 2 × 2. A y B nunca cambian.</p>
 
     <!-- Matemáticas, dibujo, galería y lógica de la página (en ese orden) -->
     <script src="graficador/matriz.js"></script>

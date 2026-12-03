@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funciones nuevas del graficador</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eeeeff;
+      color: #222;
+      width: 85%;
+      max-width: 900px;
+      margin: 30px auto;
+      line-height: 1.5;
+    }
+
+    h1,
+    h2 {
+      color: #222b63;
+    }
+
+    section {
+      margin: 28px 0;
+    }
+
+    .formula {
+      font-family: "Courier New", monospace;
+      font-size: 1.05rem;
+    }
+
+    a {
+      color: #222b63;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <p><a href="../index.html">Volver al inicio</a></p>
+
+  <h1>Funciones nuevas del graficador</h1>
+  <p>
+    En esta entrada explico las funciones que agregué al graficador siguiendo el tutorial de los
+    Workshops 1 a 4. Ahora, además de dibujar y operar matrices, la página puede transformar puntos,
+    resolver sistemas de ecuaciones y calcular matrices inversas.
+  </p>
+
+  <section>
+    <h2>Operaciones con matrices</h2>
+    <p>
+      El graficador permite sumar y restar matrices del mismo tamaño, multiplicar una matriz por un
+      número, obtener su transpuesta y multiplicar dos matrices compatibles. Los resultados aparecen
+      en la pestaña “Resultado”; las matrices originales A y B se conservan.
+    </p>
+  </section>
+
+  <section>
+    <h2>Transformar un punto con una matriz 2 × 2</h2>
+    <p>
+      Una matriz 2 × 2 puede cambiar las coordenadas de un punto. Multiplico cada renglón de la matriz
+      por el vector (x, y) y obtengo las nuevas coordenadas.
+    </p>
+    <p class="formula">
+      T = [[2, 0], [0, 3]], punto (2, 4)<br>
+      x nuevo = 2 · 2 + 0 · 4 = 4<br>
+      y nuevo = 0 · 2 + 3 · 4 = 12<br>
+      Resultado: (4, 12)
+    </p>
+    <p>
+      En el graficador cargo T en A o B, escribo las coordenadas en “Transformar punto” y pulso ese
+      enlace. La matriz debe ser de 2 × 2.
+    </p>
+  </section>
+
+  <section>
+    <h2>Resolver un sistema con Gauss-Jordan</h2>
+    <p>
+      Escribo el sistema como matriz aumentada: cada fila contiene los coeficientes de las incógnitas
+      y, al final, el resultado de la ecuación. El procedimiento convierte los pivotes en 1 y hace
+      ceros arriba y abajo de ellos. La función trabaja sobre una copia para conservar los datos
+      cargados.
+    </p>
+    <p class="formula">
+      x + y = 5<br>
+      2x − y = 1<br>
+      Matriz aumentada: [[1, 1, 5], [2, -1, 1]]<br>
+      Solución: x = 2, y = 3
+    </p>
+    <p>
+      Para probarlo, cargo esa matriz aumentada y pulso “Resolver sistema”. Debe tener n filas y n + 1
+      columnas para un sistema cuadrado con solución única.
+    </p>
+  </section>
+
+  <section>
+    <h2>Determinante e inversa</h2>
+    <p>
+      El determinante se calcula por cofactores. Para encontrar una inversa, el programa aplica
+      Gauss-Jordan a la matriz junto a la identidad: [A | I] se transforma en [I | A⁻¹]. Si el
+      determinante es cero, la matriz no tiene inversa. La función de inversa 2 × 2 también está
+      incluida como caso especial.
+    </p>
+    <p class="formula">
+      A = [[4, 7], [2, 6]]<br>
+      det(A) = 4 · 6 − 7 · 2 = 10<br>
+      A⁻¹ = [[0.6, -0.7], [-0.2, 0.4]]
+    </p>
+    <p>
+      Compruebo el resultado multiplicando A · A⁻¹: debe dar la matriz identidad
+      [[1, 0], [0, 1]].
+    </p>
+  </section>
+
+  <section>
+    <h2>Herramientas para decimales</h2>
+    <p>
+      Gauss-Jordan e inversas hacen divisiones, y las computadoras pueden guardar pequeñas diferencias
+      decimales. <code>esCero</code> reconoce números muy cercanos a cero y <code>limpiar</code>
+      redondea el resultado para que se muestre con claridad.
+    </p>
+  </section>
+
+  <section>
+    <h2>Probar las funciones</h2>
+    <p>
+      Se puede abrir el <a href="../graficador.html">Graficador de Matrices</a>, cargar los ejemplos
+      en el editor y elegir la operación en A o B. Los resultados de matrices se muestran en la
+      pestaña Resultado; la transformación y la solución del sistema se muestran en el mensaje de la
+      página.
+    </p>
+  </section>
+</body>
+</html>

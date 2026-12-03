@@ -341,6 +341,22 @@ function operarUna(op, clave) {
       }
       return R;
     });
+  } else if (op === 'transformar') {
+    try {
+      const x = Number(document.getElementById(`x-${clave}`).value);
+      const y = Number(document.getElementById(`y-${clave}`).value);
+      const [nuevoX, nuevoY] = transformar(x, y, X());
+      avisar(`Punto (${x}, ${y}) → (${formatear(nuevoX)}, ${formatear(nuevoY)})`, 'ok');
+    } catch (e) {
+      avisar(e.message, 'error');
+    }
+  } else if (op === 'gaussJordan') {
+    try {
+      const solucion = gaussJordan(X());
+      avisar(`Solución: ${solucion.map((valor, i) => `x${i + 1} = ${formatear(valor)}`).join(', ')}`, 'ok');
+    } catch (e) {
+      avisar(e.message, 'error');
+    }
   }
 }
 
