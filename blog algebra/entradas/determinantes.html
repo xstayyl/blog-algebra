@@ -29,6 +29,59 @@
       font-size: 1.05rem;
     }
 
+    .matriz {
+      display: inline-table;
+      width: auto;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 8px 0;
+      vertical-align: middle;
+      text-align: center;
+      background: #fff;
+    }
+
+    .matriz td {
+      min-width: 42px;
+      padding: 8px 12px;
+      border: 1px solid #aeb6d4;
+    }
+
+    .matriz .primera-fila td {
+      background: #d5f2fa;
+      color: #222b63;
+      font-weight: bold;
+    }
+
+    .pasos-cofactores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .cofactor {
+      padding: 12px;
+      border-left: 4px solid #2980b9;
+      background: #f8f9ff;
+    }
+
+    .signo {
+      color: #b02a37;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .resultado {
+      padding: 12px 16px;
+      background: #dff3e4;
+      border-left: 4px solid #31834a;
+    }
+
+    @media (max-width: 600px) {
+      body { width: 92%; margin: 20px auto; }
+      .matriz td { min-width: 32px; padding: 6px 8px; }
+    }
+
     a {
       color: #222b63;
       font-weight: bold;
@@ -66,21 +119,33 @@
 
   <section>
     <h2>Ejemplo de 3 × 3 por cofactores</h2>
-    <p class="formula">
-      A = [[1, 2, 0], [3, 1, 4], [2, -1, 5]]
-    </p>
+    <p>Esta es la matriz. Resaltaré la primera fila, porque de ahí salen los tres términos del desarrollo:</p>
+    <table class="matriz" aria-label="Matriz A con la primera fila resaltada">
+      <tr class="primera-fila"><td>1</td><td>2</td><td>0</td></tr>
+      <tr><td>3</td><td>1</td><td>4</td></tr>
+      <tr><td>2</td><td>−1</td><td>5</td></tr>
+    </table>
     <p>
-      Desarrollo por la primera fila. Los signos de esa fila son +, −, +:
+      Al usar la primera fila, los signos alternan <strong>+ − +</strong>. Para cada número, elimino su fila y su columna para formar el menor:
     </p>
-    <ol>
-      <li>Primer elemento: 1 · det([[1, 4], [-1, 5]]) = 1 · (5 + 4) = 9.</li>
-      <li>Segundo elemento: −2 · det([[3, 4], [2, 5]]) = −2 · (15 − 8) = −14.</li>
-      <li>Tercer elemento: +0 · det([[3, 1], [2, -1]]) = 0.</li>
-      <li>Sumo los resultados: 9 − 14 + 0 = <strong>−5</strong>.</li>
-    </ol>
-    <p>
-      Entonces, <strong>det(A) = −5</strong>. Como es distinto de cero, esta matriz sí tiene inversa.
-    </p>
+    <div class="pasos-cofactores">
+      <div class="cofactor">
+        <span class="signo">+</span> 1 ×
+        <table class="matriz" aria-label="Menor del primer elemento"><tr><td>1</td><td>4</td></tr><tr><td>−1</td><td>5</td></tr></table>
+        <br>1 × (1·5 − 4·(−1)) = <strong>9</strong>
+      </div>
+      <div class="cofactor">
+        <span class="signo">−</span> 2 ×
+        <table class="matriz" aria-label="Menor del segundo elemento"><tr><td>3</td><td>4</td></tr><tr><td>2</td><td>5</td></tr></table>
+        <br>−2 × (3·5 − 4·2) = <strong>−14</strong>
+      </div>
+      <div class="cofactor">
+        <span class="signo">+</span> 0 ×
+        <table class="matriz" aria-label="Menor del tercer elemento"><tr><td>3</td><td>1</td></tr><tr><td>2</td><td>−1</td></tr></table>
+        <br>0 × (3·(−1) − 1·2) = <strong>0</strong>
+      </div>
+    </div>
+    <p class="resultado">Sumo los tres resultados: <strong>9 − 14 + 0 = −5</strong>. Por eso, <strong>det(A) = −5</strong> y la matriz sí tiene inversa.</p>
   </section>
 
   <section>

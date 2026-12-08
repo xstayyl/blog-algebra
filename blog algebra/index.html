@@ -15,128 +15,78 @@
       line-height: 1.5;
     }
 
-    h1 {
-      color: #222b63;
-      cursor: pointer;
-    }
-
+    h1,
     h2 {
       color: #222b63;
     }
 
+    h1 {
+      cursor: pointer;
+    }
+
     section {
-      margin: 18px 0;
+      margin: 26px 0;
     }
 
     details {
-      margin: 10px 0;
+      margin: 14px 0;
     }
 
     summary {
       cursor: pointer;
       font-weight: bold;
+      color: #222b63;
     }
 
-    table {
-      border-collapse: collapse;
-      width: 100%;
+    a {
+      color: #222b63;
+      font-weight: bold;
     }
 
-    td,
-    th {
-      border: 1px solid #222;
-      padding: 8px;
-      text-align: left;
-    }
-
-    th {
-      background: #d5f2fa;
+    .generador {
+      display: inline-block;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
   <h1 id="titulo">Blog matemático interactivo</h1>
-  <p>
-    <a href="entradas/productos-notables.html">Nueva entrada: Productos Notables</a>
-  </p>
-  <p>
-    <a href="entradas/factorizacion-1.html">Nueva entrada: Factorización I</a>
-  </p>
-  <p>
-    <a href="entradas/factorizacion-2.html">Nueva entrada: Factorización II</a>
-  </p>
-  <p>
-    <a href="entradas/ecuaciones-primer-grado.html">Nueva entrada: Ecuaciones de Primer Grado</a>
-  </p>
-  <p>
-    <a href="graficador.html">Graficador de Matrices: convierte matrices en imágenes</a>
-  </p>
-  <p>
-    <a href="entradas/determinantes.html">Nueva entrada: Determinantes por cofactores</a>
-  </p>
-  <p>
-    <a href="entradas/nuevas-funciones-graficador.html">Nueva entrada: Funciones nuevas del graficador</a>
-  </p>
+  <p>Fundamentos de Álgebra</p>
+
   <section>
-    <h2>Clasificación de los números reales</h2>
-    <p>Los números reales se pueden colocar en una recta numérica.</p>
+    <h2>Nuevas entradas</h2>
+    <p>Hay nuevas entradas sobre estos temas:</p>
+    <ul>
+      <li><a href="entradas/determinantes.html">Determinantes por cofactores</a></li>
+      <li><a href="entradas/nuevas-funciones-graficador.html">Funciones nuevas del graficador</a></li>
+    </ul>
+  </section>
 
-    <details open>
-      <summary>Conjuntos numéricos</summary>
-      <ol>
-        <li>Naturales: 1, 2, 3, 4...</li>
-        <li>Enteros: ..., -2, -1, 0, 1, 2...</li>
-        <li>Racionales: se pueden escribir como fracción, por ejemplo 1/2.</li>
-        <li>Irracionales: no se pueden escribir como fracción exacta, por ejemplo π.</li>
-        <li>Reales: incluyen racionales e irracionales.</li>
-      </ol>
-    </details>
-
+  <section>
+    <h2>Entradas anteriores</h2>
     <details>
-      <summary>Ejemplos</summary>
+      <summary>Ver entradas anteriores</summary>
       <ul>
-        <li>7 pertenece a N, Z, Q y R.</li>
-        <li>-3/4 pertenece a Q y R.</li>
-        <li>π pertenece a I y R.</li>
-        <li>|-5| = 5 porque es la distancia al cero.</li>
+        <li><a href="entradas/productos-notables.html">Productos Notables</a></li>
+        <li><a href="entradas/factorizacion-1.html">Factorización I</a></li>
+        <li><a href="entradas/factorizacion-2.html">Factorización II</a></li>
+        <li><a href="entradas/ecuaciones-primer-grado.html">Ecuaciones de Primer Grado</a></li>
       </ul>
-    </details>
-
-    <details>
-      <summary>Recta numérica</summary>
-      <p>-3 &nbsp; -2 &nbsp; -1 &nbsp; 0 &nbsp; 1 &nbsp; 2 &nbsp; 3</p>
-      <p>El número que está más a la derecha es el mayor. Por eso, -1 &lt; 2.</p>
     </details>
   </section>
 
   <section>
-    <h2>Operaciones con signos</h2>
-    <ul>
-      <li>En suma y resta, signos iguales se suman.</li>
-      <li>En suma y resta, signos diferentes se restan.</li>
-      <li>En multiplicación y división, signos iguales dan positivo.</li>
-      <li>En multiplicación y división, signos diferentes dan negativo.</li>
-    </ul>
-    <p><strong>Ejemplo:</strong> (-6) × (-5) = +30</p>
-
-    <h3>Orden de las operaciones</h3>
-    <ol>
-      <li>Paréntesis.</li>
-      <li>Exponentes.</li>
-      <li>Multiplicación y división.</li>
-      <li>Suma y resta.</li>
-    </ol>
+    <h2>Generador de imágenes</h2>
+    <p>Representa matrices como imágenes y prueba operaciones de álgebra lineal.</p>
+    <a class="generador" href="graficador.html">Abrir el generador de imágenes</a>
   </section>
 
   <script>
     const titulo = document.getElementById('titulo');
 
     titulo.addEventListener('click', () => {
-      const numeroAleatorio = Math.floor(Math.random() * 16777215);
-      const color = '#' + numeroAleatorio
-        .toString(16)
-        .padStart(6, '0');
-
+      const numeroAleatorio = Math.floor(Math.random() * 16777216);
+      const color = '#' + numeroAleatorio.toString(16).padStart(6, '0');
       document.body.style.backgroundColor = color;
     });
   </script>

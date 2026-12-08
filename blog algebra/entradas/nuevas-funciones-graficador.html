@@ -29,6 +29,61 @@
       font-size: 1.05rem;
     }
 
+    .flujo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .paso {
+      padding: 12px 16px;
+      background: #f8f9ff;
+      border-left: 4px solid #2980b9;
+    }
+
+    .flecha {
+      color: #222b63;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .matriz {
+      display: inline-table;
+      width: auto;
+      border-collapse: collapse;
+      margin: 8px 0;
+      vertical-align: middle;
+      text-align: center;
+      background: #fff;
+    }
+
+    .matriz td {
+      min-width: 38px;
+      padding: 6px 10px;
+      border: 1px solid #aeb6d4;
+    }
+
+    .pasos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .resultado {
+      padding: 10px 14px;
+      background: #dff3e4;
+      border-left: 4px solid #31834a;
+    }
+
+    @media (max-width: 600px) {
+      body { width: 92%; margin: 20px auto; }
+      .matriz td { min-width: 30px; padding: 5px 7px; }
+    }
+
     a {
       color: #222b63;
       font-weight: bold;
@@ -60,12 +115,16 @@
       Una matriz 2 × 2 puede cambiar las coordenadas de un punto. Multiplico cada renglón de la matriz
       por el vector (x, y) y obtengo las nuevas coordenadas.
     </p>
-    <p class="formula">
-      T = [[2, 0], [0, 3]], punto (2, 4)<br>
-      x nuevo = 2 · 2 + 0 · 4 = 4<br>
-      y nuevo = 0 · 2 + 3 · 4 = 12<br>
-      Resultado: (4, 12)
-    </p>
+    <div class="flujo">
+      <div class="paso"><strong>Matriz T</strong><br>
+        <table class="matriz" aria-label="Matriz de transformación"><tr><td>2</td><td>0</td></tr><tr><td>0</td><td>3</td></tr></table>
+      </div>
+      <span class="flecha">×</span>
+      <div class="paso"><strong>Punto de entrada</strong><br>(2, 4)</div>
+      <span class="flecha">→</span>
+      <div class="paso"><strong>Punto transformado</strong><br>(4, 12)</div>
+    </div>
+    <p class="formula">x′ = 2·2 + 0·4 = 4 &nbsp; | &nbsp; y′ = 0·2 + 3·4 = 12</p>
     <p>
       En el graficador cargo T en A o B, escribo las coordenadas en “Transformar punto” y pulso ese
       enlace. La matriz debe ser de 2 × 2.
@@ -80,12 +139,15 @@
       ceros arriba y abajo de ellos. La función trabaja sobre una copia para conservar los datos
       cargados.
     </p>
-    <p class="formula">
-      x + y = 5<br>
-      2x − y = 1<br>
-      Matriz aumentada: [[1, 1, 5], [2, -1, 1]]<br>
-      Solución: x = 2, y = 3
-    </p>
+    <p>Resuelvo este ejemplo: x + y = 5 y 2x − y = 1.</p>
+    <div class="pasos">
+      <div class="paso"><strong>1. Matriz aumentada</strong><br>
+        <table class="matriz" aria-label="Matriz aumentada inicial"><tr><td>1</td><td>1</td><td>5</td></tr><tr><td>2</td><td>−1</td><td>1</td></tr></table>
+      </div>
+      <div class="paso"><strong>2. Hago cero debajo del primer pivote</strong><br>R₂ → R₂ − 2R₁<br><span class="formula">[[1, 1 | 5], [0, −3 | −9]]</span></div>
+      <div class="paso"><strong>3. Despejo las incógnitas</strong><br>R₂ ÷ (−3), luego R₁ − R₂<br><span class="formula">[[1, 0 | 2], [0, 1 | 3]]</span></div>
+    </div>
+    <p class="resultado"><strong>Solución:</strong> x = 2, y = 3.</p>
     <p>
       Para probarlo, cargo esa matriz aumentada y pulso “Resolver sistema”. Debe tener n filas y n + 1
       columnas para un sistema cuadrado con solución única.
@@ -100,14 +162,18 @@
       determinante es cero, la matriz no tiene inversa. La función de inversa 2 × 2 también está
       incluida como caso especial.
     </p>
-    <p class="formula">
-      A = [[4, 7], [2, 6]]<br>
-      det(A) = 4 · 6 − 7 · 2 = 10<br>
-      A⁻¹ = [[0.6, -0.7], [-0.2, 0.4]]
-    </p>
+    <div class="flujo">
+      <div class="paso"><strong>A</strong><br>
+        <table class="matriz" aria-label="Matriz A"><tr><td>4</td><td>7</td></tr><tr><td>2</td><td>6</td></tr></table>
+      </div>
+      <span class="flecha">det(A) = 10<br>→</span>
+      <div class="paso"><strong>A⁻¹</strong><br>
+        <table class="matriz" aria-label="Inversa de A"><tr><td>0.6</td><td>−0.7</td></tr><tr><td>−0.2</td><td>0.4</td></tr></table>
+      </div>
+    </div>
     <p>
-      Compruebo el resultado multiplicando A · A⁻¹: debe dar la matriz identidad
-      [[1, 0], [0, 1]].
+      Compruebo el resultado multiplicando A · A⁻¹. Debe dar la matriz identidad:
+      <table class="matriz" aria-label="Matriz identidad"><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table>.
     </p>
   </section>
 
