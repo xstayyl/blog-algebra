@@ -7,8 +7,8 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #eeeeff;
-      color: #222;
+      background: #f5f3fa;
+      color: #29283a;
       width: 85%;
       max-width: 850px;
       margin: 30px auto;
@@ -17,7 +17,7 @@
 
     h1,
     h2 {
-      color: #222b63;
+      color: #34345f;
     }
 
     h1 {
@@ -25,7 +25,11 @@
     }
 
     section {
-      margin: 26px 0;
+      margin: 28px 0;
+      padding: 16px 20px;
+      background: #fff;
+      border-left: 4px solid #7774ad;
+      box-shadow: 0 2px 8px rgba(45, 43, 79, 0.07);
     }
 
     details {
@@ -35,12 +39,35 @@
     summary {
       cursor: pointer;
       font-weight: bold;
-      color: #222b63;
+      color: #34345f;
+      padding: 5px 0;
     }
 
     a {
-      color: #222b63;
+      color: #4c4a83;
       font-weight: bold;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover { color: #8a4962; }
+
+    #titulo {
+      padding-bottom: 10px;
+      border-bottom: 2px solid #7774ad;
+      letter-spacing: 0.2px;
+    }
+
+    #lista-nuevas {
+      list-style: none;
+      padding: 0;
+    }
+
+    #lista-nuevas li {
+      margin: 10px 0;
+      padding: 12px 14px;
+      background: #f8f7fc;
+      border: 1px solid #e4e1ef;
     }
 
     .generador {
@@ -56,9 +83,9 @@
   <section>
     <h2>Nuevas entradas</h2>
     <p>Hay nuevas entradas sobre estos temas:</p>
-    <ul>
-      <li><a href="entradas/determinantes.html">Operaciones con matrices: guía visual</a></li>
-      <li><a href="entradas/nuevas-funciones-graficador.html">Funciones nuevas del graficador</a></li>
+    <ul id="lista-nuevas">
+      <li><a href="entradas/determinantes.html">Operaciones con matrices: guía visual</a><br><small>Procedimientos y ejemplos resueltos paso a paso.</small></li>
+      <li><a href="entradas/nuevas-funciones-graficador.html">Funciones nuevas del graficador</a><br><small>Transformaciones, sistemas y matrices inversas.</small></li>
     </ul>
   </section>
 
