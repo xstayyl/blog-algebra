@@ -3,163 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Determinantes por cofactores</title>
+  <title>Operaciones con matrices: guía visual</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #eeeeff;
-      color: #222;
-      width: 85%;
-      max-width: 900px;
-      margin: 30px auto;
-      line-height: 1.5;
-    }
-
-    h1,
-    h2 {
-      color: #222b63;
-    }
-
-    section {
-      margin: 28px 0;
-    }
-
-    .formula {
-      font-family: "Courier New", monospace;
-      font-size: 1.05rem;
-    }
-
-    .matriz {
-      display: inline-table;
-      width: auto;
-      border-collapse: separate;
-      border-spacing: 0;
-      margin: 8px 0;
-      vertical-align: middle;
-      text-align: center;
-      background: #fff;
-    }
-
-    .matriz td {
-      min-width: 42px;
-      padding: 8px 12px;
-      border: 1px solid #aeb6d4;
-    }
-
-    .matriz .primera-fila td {
-      background: #d5f2fa;
-      color: #222b63;
-      font-weight: bold;
-    }
-
-    .pasos-cofactores {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin: 16px 0;
-    }
-
-    .cofactor {
-      padding: 12px;
-      border-left: 4px solid #2980b9;
-      background: #f8f9ff;
-    }
-
-    .signo {
-      color: #b02a37;
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-
-    .resultado {
-      padding: 12px 16px;
-      background: #dff3e4;
-      border-left: 4px solid #31834a;
-    }
-
-    @media (max-width: 600px) {
-      body { width: 92%; margin: 20px auto; }
-      .matriz td { min-width: 32px; padding: 6px 8px; }
-    }
-
-    a {
-      color: #222b63;
-      font-weight: bold;
-    }
+    body { font-family: Arial, sans-serif; background:#eeeeff; color:#222; width:88%; max-width:980px; margin:28px auto; line-height:1.55; }
+    h1,h2,h3 { color:#222b63; }
+    section { margin:30px 0; }
+    a { color:#222b63; font-weight:bold; }
+    .matriz { display:inline-table; width:auto; border-collapse:collapse; margin:8px 0; vertical-align:middle; background:#fff; text-align:center; }
+    .matriz td { border:1px solid #aeb6d4; min-width:42px; padding:8px 12px; }
+    .flujo,.pasos { display:flex; flex-wrap:wrap; align-items:stretch; gap:12px; margin:14px 0; }
+    .paso { flex:1 1 190px; padding:13px; background:#f8f9ff; border-left:4px solid #2980b9; }
+    .flecha { align-self:center; color:#222b63; font-weight:bold; font-size:1.3rem; }
+    .resultado { background:#dff3e4; border-left:4px solid #31834a; padding:12px 16px; }
+    .aviso { background:#fff3d5; border-left:4px solid #d5a126; padding:12px 16px; }
+    .formula { font-family:"Courier New",monospace; }
+    @media(max-width:600px) { body {width:93%; margin:18px auto;} .matriz td {min-width:30px; padding:6px 8px;} }
   </style>
 </head>
 <body>
   <p><a href="../index.html">Volver al inicio</a></p>
-
-  <h1>Determinantes por cofactores</h1>
-  <p>
-    El determinante es un número asociado a una matriz cuadrada. En el graficador lo usamos
-    para conocer un valor de la matriz; por ejemplo, una matriz con determinante cero no tiene inversa.
-  </p>
+  <h1>Operaciones con matrices: guía visual</h1>
+  <p>En esta guía vemos qué significa cada operación, cuándo se puede hacer y cómo resolverla paso a paso. Usaré matrices pequeñas para que se vea el procedimiento.</p>
 
   <section>
-    <h2>¿Cómo se calcula?</h2>
-    <p>
-      Para una matriz de 2 × 2, multiplico los elementos de la diagonal principal y resto
-      el producto de la otra diagonal.
-    </p>
-    <p class="formula">|a b; c d| = ad - bc</p>
-    <p>
-      Para tamaños mayores, desarrollo por cofactores. Tomo una fila, multiplico cada elemento
-      por el determinante de su menor y alterno los signos. El menor se forma quitando la fila
-      y la columna donde está ese elemento. Repito el proceso hasta llegar a determinantes de 2 × 2.
-    </p>
-
-    <h2>Ejemplo de 2 × 2</h2>
-    <p class="formula">
-      A = [[4, 7], [2, 6]]<br>
-      det(A) = 4 · 6 - 7 · 2 = 24 - 14 = 10
-    </p>
-  </section>
-
-  <section>
-    <h2>Ejemplo de 3 × 3 por cofactores</h2>
-    <p>Esta es la matriz. Resaltaré la primera fila, porque de ahí salen los tres términos del desarrollo:</p>
-    <table class="matriz" aria-label="Matriz A con la primera fila resaltada">
-      <tr class="primera-fila"><td>1</td><td>2</td><td>0</td></tr>
-      <tr><td>3</td><td>1</td><td>4</td></tr>
-      <tr><td>2</td><td>−1</td><td>5</td></tr>
-    </table>
-    <p>
-      Al usar la primera fila, los signos alternan <strong>+ − +</strong>. Para cada número, elimino su fila y su columna para formar el menor:
-    </p>
-    <div class="pasos-cofactores">
-      <div class="cofactor">
-        <span class="signo">+</span> 1 ×
-        <table class="matriz" aria-label="Menor del primer elemento"><tr><td>1</td><td>4</td></tr><tr><td>−1</td><td>5</td></tr></table>
-        <br>1 × (1·5 − 4·(−1)) = <strong>9</strong>
-      </div>
-      <div class="cofactor">
-        <span class="signo">−</span> 2 ×
-        <table class="matriz" aria-label="Menor del segundo elemento"><tr><td>3</td><td>4</td></tr><tr><td>2</td><td>5</td></tr></table>
-        <br>−2 × (3·5 − 4·2) = <strong>−14</strong>
-      </div>
-      <div class="cofactor">
-        <span class="signo">+</span> 0 ×
-        <table class="matriz" aria-label="Menor del tercer elemento"><tr><td>3</td><td>1</td></tr><tr><td>2</td><td>−1</td></tr></table>
-        <br>0 × (3·(−1) − 1·2) = <strong>0</strong>
-      </div>
+    <h2>1. Suma: posición con posición</h2>
+    <p>Solo se suman matrices con el mismo número de filas y columnas. Sumo cada casilla con la que está en la misma posición.</p>
+    <div class="flujo">
+      <div class="paso"><strong>Matriz A</strong><br><table class="matriz"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table></div>
+      <span class="flecha">+</span>
+      <div class="paso"><strong>Matriz B</strong><br><table class="matriz"><tr><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td></tr></table></div>
+      <span class="flecha">=</span>
+      <div class="paso"><strong>Sumo las casillas</strong><br><table class="matriz"><tr><td>1+5</td><td>2+6</td></tr><tr><td>3+7</td><td>4+8</td></tr></table></div>
     </div>
-    <p class="resultado">Sumo los tres resultados: <strong>9 − 14 + 0 = −5</strong>. Por eso, <strong>det(A) = −5</strong> y la matriz sí tiene inversa.</p>
+    <p class="resultado">A + B = [[6, 8], [10, 12]]</p>
   </section>
 
   <section>
-    <h2>Comprobación en el graficador</h2>
-    <ol>
-      <li>Abro el <a href="../graficador.html">Graficador de Matrices</a>.</li>
-      <li>En el editor cargo la matriz, escribiendo un renglón por línea y separando valores con espacios.</li>
-      <li>Elijo la operación “Determinante” en la sección de Matriz A.</li>
-      <li>El resultado esperado para el ejemplo de 3 × 3 es −5.</li>
-    </ol>
-    <p>
-      El determinante solo existe para matrices cuadradas. Si intento usar una matriz rectangular,
-      el graficador muestra un mensaje de error.
-    </p>
+    <h2>2. Resta: misma regla, con cuidado del orden</h2>
+    <p>También tienen que ser del mismo tamaño. En cada casilla resto B de A; cambiar el orden cambia el resultado.</p>
+    <div class="pasos">
+      <div class="paso"><strong>A</strong><br>[[8, 9], [6, 7]]</div><div class="flecha">−</div>
+      <div class="paso"><strong>B</strong><br>[[3, 4], [1, 2]]</div><div class="flecha">→</div>
+      <div class="paso"><strong>Resto por posición</strong><br>[[8−3, 9−4], [6−1, 7−2]]<br><b>[[5, 5], [5, 5]]</b></div>
+    </div>
+    <p class="aviso">No es conmutativa: A − B normalmente no es igual a B − A.</p>
+  </section>
+
+  <section>
+    <h2>3. Multiplicación: renglón por columna</h2>
+    <p>Para A·B, las columnas de A deben ser iguales a los renglones de B. Cada casilla del resultado se obtiene multiplicando un renglón por una columna y sumando.</p>
+    <div class="pasos">
+      <div class="paso"><strong>A</strong><br>[[1, 2], [3, 4]]</div><div class="flecha">×</div><div class="paso"><strong>B</strong><br>[[5, 6], [7, 8]]</div>
+      <div class="paso"><strong>Casilla superior izquierda</strong><br>(1×5) + (2×7) = 19</div>
+      <div class="paso"><strong>Las cuatro casillas</strong><br>[[1×5+2×7, 1×6+2×8],<br>[3×5+4×7, 3×6+4×8]]</div>
+    </div>
+    <p class="resultado">A·B = [[19, 22], [43, 50]]. En general A·B no es igual a B·A.</p>
+  </section>
+
+  <section>
+    <h2>4. Multiplicación por un escalar</h2>
+    <p>Un escalar es un solo número. Lo multiplico por cada elemento de la matriz.</p>
+    <div class="flujo"><div class="paso">2 × [[1, 2], [3, 4]]</div><span class="flecha">→</span><div class="paso">[[2×1, 2×2], [2×3, 2×4]]</div><span class="flecha">→</span><div class="paso"><strong>[[2, 4], [6, 8]]</strong></div></div>
+  </section>
+
+  <section>
+    <h2>5. Transpuesta: filas se vuelven columnas</h2>
+    <p>Intercambio filas y columnas. La posición de cada elemento se refleja a través de la diagonal principal.</p>
+    <div class="flujo"><div class="paso"><strong>A</strong><br><table class="matriz"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table></div><span class="flecha">→ Aᵀ →</span><div class="paso"><strong>Aᵀ</strong><br><table class="matriz"><tr><td>1</td><td>3</td></tr><tr><td>2</td><td>4</td></tr></table></div></div>
+  </section>
+
+  <section>
+    <h2>6. Resolver un sistema con Gauss-Jordan</h2>
+    <p>Escribo los coeficientes y resultados como matriz aumentada. Después hago operaciones entre filas hasta que la parte de coeficientes quede como la identidad.</p>
+    <p><strong>Sistema:</strong> x + y = 5; &nbsp; 2x − y = 1.</p>
+    <div class="pasos">
+      <div class="paso"><strong>Inicio</strong><br><table class="matriz"><tr><td>1</td><td>1</td><td>5</td></tr><tr><td>2</td><td>−1</td><td>1</td></tr></table><br>La última columna contiene los resultados.</div>
+      <div class="paso"><strong>Elimino el 2</strong><br>R₂ → R₂ − 2R₁<br><table class="matriz"><tr><td>1</td><td>1</td><td>5</td></tr><tr><td>0</td><td>−3</td><td>−9</td></tr></table></div>
+      <div class="paso"><strong>Hago pivotes 1 y ceros</strong><br>R₂ ÷ (−3); luego R₁ − R₂<br><table class="matriz"><tr><td>1</td><td>0</td><td>2</td></tr><tr><td>0</td><td>1</td><td>3</td></tr></table></div>
+    </div>
+    <p class="resultado">Leo la última columna: x = 2, y = 3. Compruebo: 2+3=5 y 2(2)−3=1.</p>
+  </section>
+
+  <section>
+    <h2>7. Determinante de una matriz 2×2</h2>
+    <p>Multiplico la diagonal principal y resto el producto de la otra diagonal: det([[a,b],[c,d]]) = ad − bc.</p>
+    <div class="flujo"><div class="paso"><table class="matriz"><tr><td>4</td><td>7</td></tr><tr><td>2</td><td>6</td></tr></table></div><span class="flecha">→</span><div class="paso">4×6 − 7×2<br>24 − 14<br><strong>det(A) = 10</strong></div></div>
+    <p>Para matrices mayores se puede desarrollar por cofactores: se alternan signos y se calculan menores hasta llegar a matrices 2×2.</p>
+  </section>
+
+  <section>
+    <h2>8. Matriz inversa: deshacer una transformación</h2>
+    <p>La inversa A⁻¹ cumple A·A⁻¹ = I, donde I es la matriz identidad. Solo existe si A es cuadrada y su determinante no es cero.</p>
+    <div class="flujo"><div class="paso"><strong>Junto A con I</strong><br>[ A | I ]</div><span class="flecha">→ Gauss-Jordan →</span><div class="paso"><strong>Reduzco la parte izquierda</strong><br>[ I | A⁻¹ ]</div></div>
+    <p>Para A = [[4,7],[2,6]], det(A)=10 y A⁻¹ = [[0.6,−0.7],[−0.2,0.4]]. Al multiplicarlas recupero I = [[1,0],[0,1]].</p>
+  </section>
+
+  <section>
+    <h2>Probarlo en el graficador</h2>
+    <ol><li>Abro el <a href="../graficador.html">Graficador de Matrices</a>.</li><li>Abro “Editor de texto” y escribo una fila por línea.</li><li>Cargo la matriz y elijo la operación correspondiente.</li><li>Comparo el resultado que aparece con los pasos de esta guía.</li></ol>
   </section>
 </body>
 </html>
